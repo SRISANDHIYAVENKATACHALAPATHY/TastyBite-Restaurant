@@ -1,0 +1,535 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TastyBite | Restaurant</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background: #fffaf3;
+    color: #29211d;
+}
+
+header {
+    background: #241510;
+    color: white;
+    padding: 20px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.logo {
+    font-size: 28px;
+    font-weight: bold;
+    color: #ffb347;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 25px;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    color: #ffb347;
+}
+
+.hero {
+    min-height: 600px;
+    display: flex;
+    align-items: center;
+    padding: 70px 10%;
+    color: white;
+    background:
+    linear-gradient(90deg, rgba(0,0,0,.8), rgba(0,0,0,.2)),
+    url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1600');
+    background-size: cover;
+    background-position: center;
+}
+
+.hero-content {
+    max-width: 600px;
+    animation: appear 1.2s ease;
+}
+
+.hero h1 {
+    font-size: 65px;
+    margin-bottom: 20px;
+}
+
+.hero h1 span {
+    color: #ffb347;
+}
+
+.hero p {
+    font-size: 19px;
+    line-height: 1.7;
+    margin-bottom: 30px;
+}
+
+.btn {
+    display: inline-block;
+    padding: 14px 28px;
+    background: #e87524;
+    color: white;
+    text-decoration: none;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    font-size: 16px;
+    transition: .3s;
+}
+
+.btn:hover {
+    background: #ffb347;
+    color: #241510;
+    transform: translateY(-4px);
+}
+
+section {
+    padding: 80px 8%;
+}
+
+.section-title {
+    text-align: center;
+    font-size: 38px;
+    margin-bottom: 15px;
+    color: #542b1b;
+}
+
+.subtitle {
+    text-align: center;
+    color: #777;
+    margin-bottom: 45px;
+}
+
+.about {
+    display: flex;
+    align-items: center;
+    gap: 45px;
+    flex-wrap: wrap;
+}
+
+.about img {
+    width: 45%;
+    min-width: 280px;
+    border-radius: 20px;
+}
+
+.about-content {
+    flex: 1;
+    min-width: 280px;
+}
+
+.about-content h2 {
+    font-size: 36px;
+    margin-bottom: 20px;
+}
+
+.about-content p {
+    line-height: 1.8;
+    color: #666;
+}
+
+.filters {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.filters button {
+    margin: 6px;
+    padding: 10px 22px;
+    border: 1px solid #e87524;
+    background: transparent;
+    border-radius: 25px;
+    cursor: pointer;
+    color: #542b1b;
+}
+
+.filters button.active,
+.filters button:hover {
+    background: #e87524;
+    color: white;
+}
+
+.menu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 25px;
+}
+
+.food-card {
+    background: white;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 5px 20px #00000012;
+    transition: .3s;
+}
+
+.food-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 10px 25px #00000020;
+}
+
+.food-card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+}
+
+.food-info {
+    padding: 20px;
+}
+
+.food-info h3 {
+    margin-bottom: 10px;
+}
+
+.food-info p {
+    color: #777;
+    margin-bottom: 15px;
+}
+
+.price {
+    color: #e87524;
+    font-size: 21px;
+    font-weight: bold;
+}
+
+.food-info button {
+    margin-top: 15px;
+    width: 100%;
+}
+
+.special {
+    background: #f7e8d8;
+    text-align: center;
+}
+
+.special h2 {
+    font-size: 38px;
+    margin-bottom: 20px;
+}
+
+.special p {
+    margin-bottom: 25px;
+    color: #666;
+}
+
+.booking {
+    background: #fff;
+}
+
+.booking form {
+    max-width: 600px;
+    margin: auto;
+    display: grid;
+    gap: 15px;
+}
+
+.booking input,
+.booking select {
+    padding: 15px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-size: 16px;
+    width: 100%;
+}
+
+.booking button {
+    width: 100%;
+}
+
+.contact {
+    background: #241510;
+    color: white;
+    text-align: center;
+}
+
+.contact h2 {
+    color: #ffb347;
+}
+
+.contact p {
+    margin: 12px;
+    color: #ddd;
+}
+
+footer {
+    background: #160d09;
+    color: white;
+    text-align: center;
+    padding: 20px;
+}
+
+#cart {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    background: #e87524;
+    color: white;
+    padding: 15px 22px;
+    border-radius: 30px;
+    z-index: 200;
+    font-weight: bold;
+    box-shadow: 0 4px 15px #0004;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(35px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media(max-width: 700px) {
+    header {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    nav a {
+        margin: 7px;
+        font-size: 13px;
+    }
+
+    .hero h1 {
+        font-size: 42px;
+    }
+
+    .about img {
+        width: 100%;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">🍴 TastyBite</div>
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#menu">Menu</a>
+        <a href="#booking">Booking</a>
+        <a href="#contact">Contact</a>
+    </nav>
+</header>
+
+<!-- HOME -->
+<section class="hero" id="home">
+    <div class="hero-content">
+        <h1>Delicious Food, <span>Happy Moments!</span></h1>
+        <p>
+            Experience the perfect blend of taste, freshness
+            and happiness. Enjoy delicious food prepared
+            with love by our expert chefs.
+        </p>
+        <a href="#menu" class="btn">Explore Our Menu</a>
+    </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+    <div class="about">
+        <img src="https://images.unsplash.com/photo-1559339352-11d035aa65de?w=900"
+             alt="Restaurant dining area">
+
+        <div class="about-content">
+            <h2>Welcome to TastyBite</h2>
+            <p>
+                At TastyBite, we believe every meal should
+                be a memorable experience. Our chefs use
+                fresh ingredients and creative recipes to
+                bring you delicious dishes.
+                <br><br>
+                From tasty starters to delightful desserts,
+                we make every moment special.
+            </p>
+            <br>
+            <a href="#menu" class="btn">Discover More</a>
+        </div>
+    </div>
+</section>
+
+<!-- MENU -->
+<section id="menu">
+    <h2 class="section-title">Our Special Menu</h2>
+    <p class="subtitle">Fresh ingredients. Amazing flavours.</p>
+
+    <div class="filters">
+        <button class="active" onclick="filterMenu('all',this)">All</button>
+        <button onclick="filterMenu('pizza',this)">Pizza</button>
+        <button onclick="filterMenu('burger',this)">Burger</button>
+        <button onclick="filterMenu('dessert',this)">Desserts</button>
+    </div>
+
+    <div class="menu-grid" id="menuGrid">
+
+        <div class="food-card" data-category="pizza">
+            <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?w=600">
+            <div class="food-info">
+                <h3>Italian Pizza</h3>
+                <p>Cheesy and delicious Italian pizza.</p>
+                <span class="price">₹249</span>
+                <button class="btn" onclick="addCart('Italian Pizza',249)">Add to Cart</button>
+            </div>
+        </div>
+
+        <div class="food-card" data-category="burger">
+            <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=600">
+            <div class="food-info">
+                <h3>Classic Burger</h3>
+                <p>Fresh and crispy veggie burger.</p>
+                <span class="price">₹149</span>
+                <button class="btn" onclick="addCart('Classic Burger',149)">Add to Cart</button>
+            </div>
+        </div>
+
+        <div class="food-card" data-category="dessert">
+            <img src="https://images.unsplash.com/photo-1563805042-7684c019e1cb?w=600">
+            <div class="food-info">
+                <h3>Ice Cream</h3>
+                <p>Delicious creamy ice cream.</p>
+                <span class="price">₹99</span>
+                <button class="btn" onclick="addCart('Ice Cream',99)">Add to Cart</button>
+            </div>
+        </div>
+
+        <div class="food-card" data-category="pizza">
+            <img src="https://images.unsplash.com/photo-1571407970349-bc81e7e96d47?w=600">
+            <div class="food-info">
+                <h3>Cheese Pizza</h3>
+                <p>Extra cheese with fresh toppings.</p>
+                <span class="price">₹299</span>
+                <button class="btn" onclick="addCart('Cheese Pizza',299)">Add to Cart</button>
+            </div>
+        </div>
+
+        <div class="food-card" data-category="burger">
+            <img src="https://images.unsplash.com/photo-1550547660-d9450f859349?w=600">
+            <div class="food-info">
+                <h3>Cheese Burger</h3>
+                <p>Delicious burger with cheese.</p>
+                <span class="price">₹199</span>
+                <button class="btn" onclick="addCart('Cheese Burger',199)">Add to Cart</button>
+            </div>
+        </div>
+
+        <div class="food-card" data-category="dessert">
+            <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=600">
+            <div class="food-info">
+                <h3>Chocolate Cake</h3>
+                <p>Rich and soft chocolate cake.</p>
+                <span class="price">₹129</span>
+                <button class="btn" onclick="addCart('Chocolate Cake',129)">Add to Cart</button>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- SPECIAL OFFER -->
+<section class="special">
+    <h2>Special Weekend Offer!</h2>
+    <p>Enjoy delicious food and make your weekends special.</p>
+    <a href="#menu" class="btn">Order Now</a>
+</section>
+
+<!-- BOOKING -->
+<section class="booking" id="booking">
+    <h2 class="section-title">Book Your Table</h2>
+    <p class="subtitle">Reserve your favourite dining experience.</p>
+
+    <form onsubmit="bookTable(event)">
+        <input type="text" placeholder="Your Name" required>
+        <input type="email" placeholder="Email Address" required>
+        <input type="date" required>
+        <select required>
+            <option value="">Select Number of Guests</option>
+            <option>1 Person</option>
+            <option>2 People</option>
+            <option>4 People</option>
+            <option>6 People</option>
+        </select>
+        <button class="btn" type="submit">Reserve Now</button>
+    </form>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+    <h2 class="section-title">Contact Us</h2>
+    <p>📍 Erode, Tamil Nadu, India</p>
+    <p>📞 +91 98765 43210</p>
+    <p>✉️ tastybite@example.com</p>
+    <p>Opening Hours: 10:00 AM - 10:00 PM</p>
+</section>
+
+<div id="cart">🛒 Cart: <span id="count">0</span> | ₹<span id="total">0</span></div>
+
+<footer>
+    <p>© 2026 TastyBite Restaurant. All Rights Reserved.</p>
+    <p>Made with ❤️ for Food Lovers</p>
+</footer>
+
+<script>
+let cartCount = 0;
+let totalAmount = 0;
+
+function addCart(name, price) {
+    cartCount++;
+    totalAmount += price;
+
+    document.getElementById("count").innerText = cartCount;
+    document.getElementById("total").innerText = totalAmount;
+
+    alert(name + " added to your cart!");
+}
+
+function filterMenu(category, button) {
+    let cards = document.querySelectorAll(".food-card");
+
+    cards.forEach(card => {
+        if (category === "all" ||
+            card.dataset.category === category) {
+            card.style.display = "block";
+        } else {
+            card.style.display = "none";
+        }
+    });
+
+    document.querySelectorAll(".filters button")
+        .forEach(btn => btn.classList.remove("active"));
+
+    button.classList.add("active");
+}
+
+function bookTable(event) {
+    event.preventDefault();
+    alert("Thank you! Your table reservation request has been received.");
+    event.target.reset();
+}
+</script>
+
+</body>
+</html>
